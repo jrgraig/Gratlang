@@ -296,6 +296,7 @@ Gratlang/
 ├── main.py                  # Toute l'application : interface, traduction, édition PDF
 ├── requirements.txt         # Dépendances Python (pip install -r requirements.txt)
 ├── logo_gratlang.jpeg       # Logo affiché dans l'en-tête
+├── icon.ico                 # Icône de l'exécutable Windows
 ├── screenshots/
 │   ├── accueil.png          # Capture d'écran de la page d'accueil
 │   └── progression.png      # Capture d'écran de la page de progression
@@ -390,12 +391,14 @@ Si tu veux distribuer Gratlang à des personnes qui n'ont pas Python, tu peux cr
 
 ```bash
 python -m pip install pyinstaller
-pyinstaller --onefile --windowed --name Gratlang --add-data "logo_gratlang.jpeg;." main.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name Gratlang --icon icon.ico --add-data "logo_gratlang.jpeg;." main.py
 ```
 
+- L'exécutable Windows est généré dans **`dist/Gratlang.exe`** (environ 42 Mo, testé avec Python 3.15.3). L'icône de l'application provient de `icon.ico` (généré à partir du logo).
 - Sous Linux/macOS, remplace `;` par `:` dans `--add-data` : `--add-data "logo_gratlang.jpeg:."`.
-- Sous macOS, l'application se trouve dans `dist/Gratlang.app` ; sous Windows, `dist/Gratlang.exe` ; sous Linux, `dist/Gratlang`.
-- Un exécutable non signé déclenche un avertissement SmartScreen (Windows) ou Gatekeeper (macOS) : c'est normal, il faut le mentionner aux utilisateurs.
+- Sous macOS, l'application se trouve dans `dist/Gratlang.app` ; sous Linux, `dist/Gratlang`.
+- **Non signé** : au premier lancement, Windows affiche un avertissement SmartScreen (« Windows a protégé votre ordinateur »). Clique sur **Informations complémentaires → Exécuter quand même**. Signer un exécutable nécessite un certificat payant (environ 200–400 €/an) ; macOS demande de son côté une signature + notarisation Apple (99 $/an). Pour un projet gratuit, on peut s'en passer et l'expliquer aux utilisateurs.
+- Les dossiers `build/`, `dist/` et le fichier `*.spec` sont générés par PyInstaller et exclus de Git par `.gitignore`. L'exécutable se partage via les **Releases GitHub** (pièce jointe), pas dans le dépôt.
 - **Important** : comme le projet utilise PyMuPDF sous licence AGPL-3.0, si tu distribues un exécutable, tu dois fournir le code source correspondant sous AGPL-3.0 (par exemple en gardant ce dépôt public avec la licence `LICENSE`).
 
 Pour un projet public, la solution la plus simple est de laisser **GitHub Actions** construire automatiquement les versions Windows, Linux et macOS à chaque release.
@@ -415,6 +418,7 @@ Les scénarios suivants ont été vérifiés pendant le développement :
 - Insertion de textes très longs dans une petite zone : texte tout de même inséré (aucune phrase perdue).
 - Changement de langue de l'interface (FR, EN, ES, DE, ZH) : tous les libellés, le journal et le pied de page suivent.
 - Affichage du chemin de sortie et commandes d'ouverture de dossier pour Windows, macOS et Linux.
+- Compilation de l'exécutable Windows `dist/Gratlang.exe` avec PyInstaller : lancement vérifié, fenêtre « Traducteur de Documents PDF » affichée, logo bien intégré.
 
 ---
 
