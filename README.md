@@ -11,27 +11,41 @@
 
 ---
 
+## Télécharger pour Windows
+
+[![Télécharger Gratlang.exe pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Gratlang.exe-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/jrgraig/Gratlang/releases/latest/download/Gratlang.exe)
+
+- **Clique sur le bouton ci-dessus** (ou sur ce lien : [Télécharger Gratlang.exe](https://github.com/jrgraig/Gratlang/releases/latest/download/Gratlang.exe)) pour télécharger directement l'exécutable Windows.
+- **Aucune installation de Python n'est nécessaire** : une fois le fichier `Gratlang.exe` téléchargé, double-clique dessus pour lancer l'application.
+- **Windows 10 / 11 (64 bits)**, fichier d'environ 42 Mo.
+- **Premier lancement — avertissement Windows** : l'exécutable n'étant pas signé (certificat payant), Windows peut afficher « Windows a protégé votre ordinateur ». Clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
+- Toutes les versions : [page Releases GitHub](https://github.com/jrgraig/Gratlang/releases).
+- **Linux / macOS** : pas encore d'exécutable fourni ; utilise l'[installation depuis les sources](#installation).
+
+---
+
 ## Sommaire
 
-1. [Aperçu](#aperçu)
-2. [Fonctionnalités](#fonctionnalités)
-3. [Langues prises en charge](#langues-prises-en-charge)
-4. [Prérequis](#prérequis)
-5. [Installation](#installation)
-6. [Lancer l'application](#lancer-lapplication)
-7. [Utilisation pas à pas](#utilisation-pas-à-pas)
-8. [Comment ça marche](#comment-ça-marche)
-9. [Structure du projet](#structure-du-projet)
-10. [Limites connues](#limites-connues)
-11. [Confidentialité](#confidentialité)
-12. [Dépannage / FAQ](#dépannage--faq)
-13. [Créer un exécutable (optionnel)](#créer-un-exécutable-optionnel)
-14. [Tests effectués](#tests-effectués)
-15. [Licence](#licence)
-16. [Auteur](#auteur)
-17. [Contribuer](#contribuer)
-18. [Remerciements](#remerciements)
-19. [English overview](#english-overview)
+1. [Télécharger pour Windows](#télécharger-pour-windows)
+2. [Aperçu](#aperçu)
+3. [Fonctionnalités](#fonctionnalités)
+4. [Langues prises en charge](#langues-prises-en-charge)
+5. [Prérequis](#prérequis)
+6. [Installation](#installation)
+7. [Lancer l'application](#lancer-lapplication)
+8. [Utilisation pas à pas](#utilisation-pas-à-pas)
+9. [Comment ça marche](#comment-ça-marche)
+10. [Structure du projet](#structure-du-projet)
+11. [Limites connues](#limites-connues)
+12. [Confidentialité](#confidentialité)
+13. [Dépannage / FAQ](#dépannage--faq)
+14. [Compiler depuis les sources (développeurs)](#compiler-depuis-les-sources-développeurs)
+15. [Tests effectués](#tests-effectués)
+16. [Licence](#licence)
+17. [Auteur](#auteur)
+18. [Contribuer](#contribuer)
+19. [Remerciements](#remerciements)
+20. [English overview](#english-overview)
 
 ---
 
@@ -385,9 +399,9 @@ C'est possible mais sans intérêt : la traduction renverra généralement le te
 
 ---
 
-## Créer un exécutable (optionnel)
+## Compiler depuis les sources (développeurs)
 
-Si tu veux distribuer Gratlang à des personnes qui n'ont pas Python, tu peux créer un exécutable avec [PyInstaller](https://pyinstaller.org/) **sur chaque système cible** (on ne peut pas compiler pour Windows, macOS et Linux depuis une seule machine) :
+L'exécutable Windows officiel est disponible dans la section [Télécharger pour Windows](#télécharger-pour-windows). Cette section explique comment le recompiler soi-même (ou compiler pour Linux/macOS) avec [PyInstaller](https://pyinstaller.org/), **sur chaque système cible** (on ne peut pas compiler pour Windows, macOS et Linux depuis une seule machine) :
 
 ```bash
 python -m pip install pyinstaller
@@ -400,8 +414,6 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed --name Gratlang -
 - **Non signé** : au premier lancement, Windows affiche un avertissement SmartScreen (« Windows a protégé votre ordinateur »). Clique sur **Informations complémentaires → Exécuter quand même**. Signer un exécutable nécessite un certificat payant (environ 200–400 €/an) ; macOS demande de son côté une signature + notarisation Apple (99 $/an). Pour un projet gratuit, on peut s'en passer et l'expliquer aux utilisateurs.
 - Les dossiers `build/`, `dist/` et le fichier `*.spec` sont générés par PyInstaller et exclus de Git par `.gitignore`. L'exécutable se partage via les **Releases GitHub** (pièce jointe), pas dans le dépôt.
 - **Important** : comme le projet utilise PyMuPDF sous licence AGPL-3.0, si tu distribues un exécutable, tu dois fournir le code source correspondant sous AGPL-3.0 (par exemple en gardant ce dépôt public avec la licence `LICENSE`).
-
-Pour un projet public, la solution la plus simple est de laisser **GitHub Actions** construire automatiquement les versions Windows, Linux et macOS à chaque release.
 
 ---
 
@@ -495,6 +507,7 @@ Merci aux auteurs des bibliothèques open source qui rendent ce projet possible 
 
 **Gratlang** is an open-source desktop app (single-file Python/Tkinter) that translates PDF documents page by page, sentence by sentence, and writes the translated text back into a new PDF while preserving images and layout.
 
+- **Windows download**: [Gratlang.exe (latest release)](https://github.com/jrgraig/Gratlang/releases/latest/download/Gratlang.exe) — no Python installation needed. Unsigned build: on first launch, click *More info → Run anyway*.
 - **Interface languages**: French, English, Spanish, German, Chinese.
 - **PDF translation languages**: French, English, Spanish, German, Italian, Portuguese, Dutch, Polish, Russian, Chinese, Japanese, Arabic — plus automatic source detection.
 - **Workflow**: validate PDF → detect source language → extract text blocks → translate sentence by sentence with real-time progress and logs → redact original text (images untouched) → insert translated text fitted to the original area → save as `<name>_traduit.pdf`.
