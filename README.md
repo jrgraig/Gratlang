@@ -50,6 +50,12 @@ L'application :
 
 Le tout dans une interface moderne, disponible en **français, anglais, espagnol, allemand et chinois**.
 
+### Aperçu en images
+
+| Page d'accueil | Progression en temps réel |
+|---|---|
+| ![Page d'accueil de Gratlang](screenshots/accueil.png) | ![Progression de la traduction](screenshots/progression.png) |
+
 ---
 
 ## Fonctionnalités
@@ -124,7 +130,7 @@ Français (`fr`), English (`en`), Español (`es`), Deutsch (`de`), Italiano (`it
 Télécharge le dépôt (ou clone-le) puis ouvre un terminal dans le dossier contenant `main.py` :
 
 ```bash
-git clone <URL_DE_TON_DEPOT>
+git clone https://github.com/jrgraig/Gratlang.git
 cd Gratlang
 ```
 
@@ -150,6 +156,12 @@ source .venv/bin/activate
 
 ```bash
 python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Ou, si tu préfères installer les bibliothèques une par une :
+
+```bash
 python -m pip install pymupdf deep-translator langdetect pillow requests
 ```
 
@@ -281,11 +293,16 @@ Entre deux requêtes, un délai minimal de 0,33 s est respecté (~3 requêtes/se
 
 ```text
 Gratlang/
-├── main.py              # Toute l'application : interface, traduction, édition PDF
-├── logo_gratlang.jpeg   # Logo affiché dans l'en-tête
-├── AUTHORS              # Auteur(s) et crédits
-├── LICENSE              # Licence AGPL-3.0 avec mention de copyright
-└── README.md            # Ce fichier
+├── main.py                  # Toute l'application : interface, traduction, édition PDF
+├── requirements.txt         # Dépendances Python (pip install -r requirements.txt)
+├── logo_gratlang.jpeg       # Logo affiché dans l'en-tête
+├── screenshots/
+│   ├── accueil.png          # Capture d'écran de la page d'accueil
+│   └── progression.png      # Capture d'écran de la page de progression
+├── AUTHORS                  # Auteur(s) et crédits
+├── LICENSE                  # Licence AGPL-3.0 avec mention de copyright
+├── README.md                # Ce fichier
+└── .gitignore               # Fichiers exclus du dépôt Git
 ```
 
 `main.py` est organisé en sections claires :
@@ -488,6 +505,6 @@ Merci aux auteurs des bibliothèques open source qui rendent ce projet possible 
 Quick start:
 
 ```bash
-pip install pymupdf deep-translator langdetect pillow requests
+pip install -r requirements.txt
 python main.py
 ```
