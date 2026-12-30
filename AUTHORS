@@ -1,0 +1,28 @@
+Gratlang — Traducteur de documents PDF
+======================================
+
+Auteur principal / Main author
+------------------------------
+Graig Junior Kihounghat
+Créateur, auteur original et mainteneur du projet Gratlang.
+Creator, original author and maintainer of the Gratlang project.
+
+Copyright (C) 2026 Graig Junior Kihounghat
+
+Liens / Links
+-------------
+GitHub    : https://github.com/jrgraig
+LinkedIn  : https://www.linkedin.com/in/jrgraig
+Instagram : https://instagram.com/jr.graig
+
+Licence / License
+-----------------
+GNU Affero General Public License v3.0 (AGPL-3.0) — voir le fichier LICENSE.
+GNU Affero General Public License v3.0 (AGPL-3.0) — see the LICENSE file.
+
+Remerciements / Acknowledgements
+--------------------------------
+Merci aux auteurs des bibliothèques open source utilisées par ce projet :
+PyMuPDF, deep-translator, langdetect, Pillow, requests et Tkinter.
+Thanks to the authors of the open source libraries used by this project:
+PyMuPDF, deep-translator, langdetect, Pillow, requests and Tkinter.
