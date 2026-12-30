@@ -39,7 +39,7 @@
 11. [Limites connues](#limites-connues)
 12. [Confidentialité](#confidentialité)
 13. [Dépannage / FAQ](#dépannage--faq)
-14. [Compiler depuis les sources (développeurs)](#compiler-depuis-les-sources-développeurs)
+14. [Windows (10/11)](#windows-1011)
 15. [Tests effectués](#tests-effectués)
 16. [Licence](#licence)
 17. [Auteur](#auteur)
@@ -399,21 +399,9 @@ C'est possible mais sans intérêt : la traduction renverra généralement le te
 
 ---
 
-## Compiler depuis les sources (développeurs)
+## Windows (10/11)
 
-L'exécutable Windows officiel est disponible dans la section [Télécharger pour Windows](#télécharger-pour-windows). Cette section explique comment le recompiler soi-même (ou compiler pour Linux/macOS) avec [PyInstaller](https://pyinstaller.org/), **sur chaque système cible** (on ne peut pas compiler pour Windows, macOS et Linux depuis une seule machine) :
-
-```bash
-python -m pip install pyinstaller
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name Gratlang --icon icon.ico --add-data "logo_gratlang.jpeg;." main.py
-```
-
-- L'exécutable Windows est généré dans **`dist/Gratlang.exe`** (environ 42 Mo, testé avec Python 3.15.3). L'icône de l'application provient de `icon.ico` (généré à partir du logo).
-- Sous Linux/macOS, remplace `;` par `:` dans `--add-data` : `--add-data "logo_gratlang.jpeg:."`.
-- Sous macOS, l'application se trouve dans `dist/Gratlang.app` ; sous Linux, `dist/Gratlang`.
-- **Non signé** : au premier lancement, Windows affiche un avertissement SmartScreen (« Windows a protégé votre ordinateur »). Clique sur **Informations complémentaires → Exécuter quand même**. Signer un exécutable nécessite un certificat payant (environ 200–400 €/an) ; macOS demande de son côté une signature + notarisation Apple (99 $/an). Pour un projet gratuit, on peut s'en passer et l'expliquer aux utilisateurs.
-- Les dossiers `build/`, `dist/` et le fichier `*.spec` sont générés par PyInstaller et exclus de Git par `.gitignore`. L'exécutable se partage via les **Releases GitHub** (pièce jointe), pas dans le dépôt.
-- **Important** : comme le projet utilise PyMuPDF sous licence AGPL-3.0, si tu distribues un exécutable, tu dois fournir le code source correspondant sous AGPL-3.0 (par exemple en gardant ce dépôt public avec la licence `LICENSE`).
+**Pour Windows (10/11) :** l'exécutable Windows officiel est disponible dans la section [Télécharger pour Windows](#télécharger-pour-windows).
 
 ---
 
